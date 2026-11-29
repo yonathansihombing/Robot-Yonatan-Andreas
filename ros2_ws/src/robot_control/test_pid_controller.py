@@ -46,6 +46,20 @@ class TestPIDController(unittest.TestCase):
         self.assertEqual(pid.integral, 0.0)
         self.assertEqual(pid.prev_error, 0.0)
 
+    def test_anti_windup_stops_integral_growth_when_saturated(self) -> None:
+        pid = PIDController(kp=2.0, ki=1.0, kd=0.0, output_limits=(-10.0, 10.0), integral_limit=50.0)
+        for _ in range(30):
+            out = pid.compute(setpoint=100.0, measured=0.0, dt=0.1)
+            self.assertEqual(out, 10.0)
+        # Karena keluaran jenuh terus searah error positif, integral tidak boleh membengkak
+        self.assertEqual(pid.integral, 0.0)
+
+    def test_integral_limit_clamps_accumulator_even_before_saturation(self) -> None:
+        pid = PIDController(kp=0.1, ki=0.5, kd=0.0, output_limits=(-100.0, 100.0), integral_limit=2.0)
+        for _ in range(25):
+            pid.compute(setpoint=10.0, measured=0.0, dt=0.2)
+        self.assertLessEqual(pid.integral, 2.0)
+
 
 if __name__ == "__main__":
     unittest.main()
