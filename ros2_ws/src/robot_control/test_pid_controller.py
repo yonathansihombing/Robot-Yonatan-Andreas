@@ -26,11 +26,11 @@ class TestPIDController(unittest.TestCase):
         velocity = 0.0
         setpoint = 5.0
         dt = 0.05
-        for _ in range(200):
+        for _ in range(400):
             control = pid.compute(setpoint=setpoint, measured=velocity, dt=dt)
-            # Simulasi plant motor orde-1 sederhana
-            velocity += (0.15 * control - 0.10 * velocity) * dt
-        self.assertAlmostEqual(velocity, setpoint, delta=0.15)
+            # Simulasi plant motor orde-1 hingga kondisi tunak (steady state)
+            velocity += (0.5 * control - 0.4 * velocity) * dt
+        self.assertAlmostEqual(velocity, setpoint, delta=0.05)
 
     def test_non_positive_dt_raises_value_error(self) -> None:
         pid = PIDController()
