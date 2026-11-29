@@ -1,0 +1,13 @@
+# .gitignore — berkas yang TIDAK boleh masuk repositori (Contoh 5.1)
+build/
+install/
+log/
+*.bag
+*.db3
+.env
+.vscode/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.hex
+*.bin

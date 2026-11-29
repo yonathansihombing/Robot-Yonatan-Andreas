@@ -1,0 +1,7 @@
+komponen,spesifikasi,jumlah,keterangan
+Rangka Utama,Chassis 3 tingkat MDF/akrilik,1,Platform differential drive
+Motor DC + Encoder,Motor DC 12V + quadrature encoder 1024 PPR,2,Penggerak roda kiri dan kanan
+Driver Motor,L298N Dual H-Bridge,1,Kendali arah dan PWM motor
+Mikrokontroler,ESP32 / STM32F4,1,Low level control loop PID
+Komputer Utama,Mini PC / Raspberry Pi 4 (ROS 2 Jazzy),1,Mid dan high level control
+Baterai,LiPo 3S 11.1V 2200mAh,1,Sumber daya sistem robot
